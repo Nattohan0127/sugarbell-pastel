@@ -1,0 +1,57 @@
+name: Publish Unity packages
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/release.yml']
+    tags: ['v*']
+permissions:
+  contents: write
+concurrency:
+  group: sugarbell-releases
+  cancel-in-progress: false
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Publish packages
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REF_NAME: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+
+          publish() {
+            local tag="$1" version="${1#v}"
+            [[ "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+            if gh release view "$tag" >/dev/null 2>&1; then return; fi
+
+            local notes="notes/$tag.md"
+            local -a files args
+            if [[ "$tag" == v0.1.0 ]]; then
+              files=("distributions/MochiDressing_Prototype_0.1.0.zip")
+            else
+              files=("distributions/SugarbellStudio_$version.unitypackage")
+              local zip="distributions/SugarbellStudio_$version.zip"
+              if [[ -s "$zip" ]]; then files+=("$zip"); fi
+            fi
+            test -s "$notes"
+            for file in "${files[@]}"; do test -s "$file"; done
+            args=(--title "Sugarbell Studio $tag" --notes-file "$notes")
+            if [[ "$GITHUB_REF_TYPE" == tag ]]; then args+=(--verify-tag)
+            else args+=(--target "$GITHUB_SHA"); fi
+            if [[ "$tag" == v0.4.0 ]]; then args+=(--prerelease); fi
+            if [[ "$tag" == v0.1.0 || "$tag" == v0.2.0 || "$tag" == v0.3.0 || "$tag" == v0.4.0 || "$tag" == v0.5.0 ]]; then
+              args+=(--latest=false)
+            fi
+            gh release create "$tag" "${files[@]}" "${args[@]}"
+          }
+
+          if [[ "$GITHUB_REF_TYPE" == tag ]]; then
+            publish "$REF_NAME"
+          else
+            for tag in v0.1.0 v0.2.0 v0.3.0 v0.4.0 v0.5.0 v0.5.1; do publish "$tag"; done
+          fi
