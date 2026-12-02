@@ -2,6 +2,21 @@
 
 Unity 2022.3向けのエディター拡張です。Hierarchy・Project・Inspectorをパステルに着せ替え、素材の検索とお気に入りを使えます。
 
+## スクリーンショット
+
+**Unityエディター全体** — Sugar Pinkを適用したデモ画面。Hierarchy・Project・Inspectorの配色と枠線を確認できます。
+
+![Sugar Pinkを適用したUnityエディター](docs/images/unity-sugar-pink.png)
+
+<details>
+<summary>外観設定の画面を見る</summary>
+
+テーマ、背景色、枠線、書体、フォルダーのデザインを設定できます。以下はv0.5.1の画面です。
+
+<img src="docs/images/sugarbell-appearance.png" alt="Sugarbell Studioの外観設定" width="432">
+
+</details>
+
 ## 導入
 
 Releasesから `SugarbellStudio_0.5.1.unitypackage` を取得し、Unityの **Assets → Import Package → Custom Package…** で読み込みます。**Tools → Sugarbell Studio → Open** で開きます。0.5.0からは上書きできます。
@@ -15,7 +30,7 @@ Releasesから `SugarbellStudio_0.5.1.unitypackage` を取得し、Unityの **As
 - **v0.5.0** 標準パネルの描画処理を差し替える方式を廃止し、一覧の表示を復旧。Unityの背景スタイルを変更する方式で、上部バーやタブまで配色を広げ、書体を選べるようにした。別のUnity 2022.3.22f1プロジェクトで選択・フォルダー操作を確認した。
 - **v0.5.1** 淡い配色でも境目が分かるよう、パネル・タブ・設定欄に枠線を追加。対応するツールバーやInspectorのラベルにも書体の適用範囲を広げた。Unity 2022.3.22f1で枠線とMeiryo UIを確認した。
 
-当時のすべてのソース履歴を再現したものではありません。このリポジトリには最新版のソースと、保存していた各版の配布ファイルを掲載します。購入素材、作業用Unityプロジェクト、個人の画面キャプチャは含めていません。
+当時のすべてのソース履歴を再現したものではありません。このリポジトリには最新版のソースと、保存していた各版の配布ファイルを掲載します。配布物に購入素材や作業用Unityプロジェクトは含めていません。掲載画像はデモ画面です。
 
 ## 次のバージョンを配布する
 
